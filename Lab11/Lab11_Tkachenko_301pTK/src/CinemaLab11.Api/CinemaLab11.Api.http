@@ -1,0 +1,99 @@
+@baseUrl = http://localhost:5080
+
+### 0. Перевірка стану API та документа OpenAPI
+GET {{baseUrl}}/health
+Accept: application/json
+
+###
+GET {{baseUrl}}/openapi/v1.json
+Accept: application/json
+
+### 1. GET /screenings — отримати список усіх сеансів (200 OK)
+GET {{baseUrl}}/screenings
+Accept: application/json
+
+### 1a. Додаткове завдання: фільтрація списку за статусом ?status=Scheduled (200 OK)
+GET {{baseUrl}}/screenings?status=Scheduled
+Accept: application/json
+
+### 1b. Фільтрація списку за статусом ?status=InProgress (200 OK)
+GET {{baseUrl}}/screenings?status=InProgress
+Accept: application/json
+
+### 2. GET /screenings/{id} — отримати один існуючий сеанс (200 OK)
+GET {{baseUrl}}/screenings/1
+Accept: application/json
+
+### 2a. GET /screenings/{id} — неіснуючий сеанс (404 Not Found)
+GET {{baseUrl}}/screenings/999
+Accept: application/json
+
+### 3. POST /screenings — створити новий сеанс (201 Created)
+POST {{baseUrl}}/screenings
+Content-Type: application/json
+
+{
+  "movieTitle": "Оппенгеймер",
+  "hallName": "Зал VIP",
+  "rowsCount": 3,
+  "seatsPerRow": 6,
+  "startTime": "2026-12-16T20:00:00",
+  "basePrice": 260
+}
+
+### 3a. POST /screenings — некоректна ціна <= 0 (400 Bad Request)
+POST {{baseUrl}}/screenings
+Content-Type: application/json
+
+{
+  "movieTitle": "Бетмен",
+  "hallName": "Зал 3",
+  "rowsCount": 4,
+  "seatsPerRow": 6,
+  "startTime": "2026-12-17T18:00:00",
+  "basePrice": -50
+}
+
+### 4. POST /screenings/1/reservations — успішне бронювання вільного місця (201 Created)
+POST {{baseUrl}}/screenings/1/reservations
+Content-Type: application/json
+
+{
+  "customerName": "Олександр Коваль",
+  "row": 2,
+  "seat": 4,
+  "tariff": "Regular"
+}
+
+### 4a. POST /screenings/1/reservations — повторне бронювання зайнятого місця (409 Conflict)
+POST {{baseUrl}}/screenings/1/reservations
+Content-Type: application/json
+
+{
+  "customerName": "Анна Шевченко",
+  "row": 2,
+  "seat": 4,
+  "tariff": "Weekend"
+}
+
+### 4b. POST /screenings/999/reservations — бронювання на неіснуючий сеанс (404 Not Found)
+POST {{baseUrl}}/screenings/999/reservations
+Content-Type: application/json
+
+{
+  "customerName": "Марія Бондар",
+  "row": 1,
+  "seat": 1,
+  "tariff": "Student"
+}
+
+### 4c. POST /screenings/1/reservations — від'ємний номер місця (400 Bad Request)
+POST {{baseUrl}}/screenings/1/reservations
+Content-Type: application/json
+
+{
+  "customerName": "Ігор Мельник",
+  "row": 1,
+  "seat": -3,
+  "tariff": "Regular"
+}
