@@ -1,0 +1,70 @@
+@baseUrl = http://localhost:5080
+# Підставте фактичний Guid, який повернувся у відповіді на POST /screenings
+@screeningId = 00000000-0000-0000-0000-000000000000
+
+### 0. Перевірка стану API та документа OpenAPI
+GET {{baseUrl}}/health
+Accept: application/json
+
+###
+GET {{baseUrl}}/openapi/v1.json
+Accept: application/json
+
+### 1. POST /screenings — створення нового сеансу в SQLite (201 Created)
+# @name createScreening
+POST {{baseUrl}}/screenings
+Content-Type: application/json
+
+{
+  "movieTitle": "Дюна: Частина друга",
+  "hallName": "Зал IMAX",
+  "rowsCount": 5,
+  "seatsPerRow": 10,
+  "startTime": "2026-12-20T19:00:00",
+  "basePrice": 220
+}
+
+### 2. POST /screenings/{id}/reservations — перший дочірній квиток у SQLite (201 Created)
+POST {{baseUrl}}/screenings/{{screeningId}}/reservations
+Content-Type: application/json
+
+{
+  "customerName": "Олександр Коваль",
+  "row": 2,
+  "number": 4,
+  "tariff": "Regular"
+}
+
+### 3. POST /screenings/{id}/reservations — другий дочірній квиток до того ж сеансу (201 Created)
+POST {{baseUrl}}/screenings/{{screeningId}}/reservations
+Content-Type: application/json
+
+{
+  "customerName": "Марія Бондар",
+  "row": 2,
+  "number": 5,
+  "tariff": "Student"
+}
+
+### 4. POST /screenings/{id}/reservations — спроба повторного бронювання зайнятого місця (409 Conflict)
+POST {{baseUrl}}/screenings/{{screeningId}}/reservations
+Content-Type: application/json
+
+{
+  "customerName": "Анна Шевченко",
+  "row": 2,
+  "number": 4,
+  "tariff": "Weekend"
+}
+
+### 5. GET /screenings — перевірка збережених даних (також виконати ПІСЛЯ перезапуску API)
+GET {{baseUrl}}/screenings
+Accept: application/json
+
+### 6. Додаткове завдання: фільтрація через LINQ to Entities (?status=Scheduled)
+GET {{baseUrl}}/screenings?status=Scheduled
+Accept: application/json
+
+### 7. GET /screenings/{id} — отримання одного сеансу разом із пов'язаними квитками
+GET {{baseUrl}}/screenings/{{screeningId}}
+Accept: application/json

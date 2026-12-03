@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35527.113
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CinemaLab12.Domain", "src\CinemaLab12.Domain\CinemaLab12.Domain.csproj", "{12A1E1F4-8B3D-4C7A-9E6F-1D2C3B4A5E12}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CinemaLab12.Api", "src\CinemaLab12.Api\CinemaLab12.Api.csproj", "{12B2F2A5-9C4E-4D8B-AF70-2E3D4C5B6F12}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CinemaLab12.Tests", "tests\CinemaLab12.Tests\CinemaLab12.Tests.csproj", "{12C3A3B6-AD5F-4E9C-B081-3F4E5D6C7012}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{12A1E1F4-8B3D-4C7A-9E6F-1D2C3B4A5E12}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{12A1E1F4-8B3D-4C7A-9E6F-1D2C3B4A5E12}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{12A1E1F4-8B3D-4C7A-9E6F-1D2C3B4A5E12}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{12A1E1F4-8B3D-4C7A-9E6F-1D2C3B4A5E12}.Release|Any CPU.Build.0 = Release|Any CPU
+		{12B2F2A5-9C4E-4D8B-AF70-2E3D4C5B6F12}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{12B2F2A5-9C4E-4D8B-AF70-2E3D4C5B6F12}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{12B2F2A5-9C4E-4D8B-AF70-2E3D4C5B6F12}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{12B2F2A5-9C4E-4D8B-AF70-2E3D4C5B6F12}.Release|Any CPU.Build.0 = Release|Any CPU
+		{12C3A3B6-AD5F-4E9C-B081-3F4E5D6C7012}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{12C3A3B6-AD5F-4E9C-B081-3F4E5D6C7012}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{12C3A3B6-AD5F-4E9C-B081-3F4E5D6C7012}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{12C3A3B6-AD5F-4E9C-B081-3F4E5D6C7012}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
