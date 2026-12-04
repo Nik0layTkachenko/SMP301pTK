@@ -1,0 +1,68 @@
+@baseUrl = http://localhost:5080
+# Вставте Guid створеного промокоду із відповіді на POST /promotions
+@promotionId = 00000000-0000-0000-0000-000000000000
+
+### 0. Перевірка стану API та OpenAPI
+GET {{baseUrl}}/health
+Accept: application/json
+
+###
+GET {{baseUrl}}/openapi/v1.json
+Accept: application/json
+
+### 1. POST /promotions — створення промокоду в статусі Draft (201 Created)
+POST {{baseUrl}}/promotions
+Content-Type: application/json
+
+{
+  "code": "WINTER20",
+  "discountPercent": 20,
+  "maxUsages": 2
+}
+
+### 2. POST /promotions/{id}/redeem — спроба використати ДО активації (409 Conflict)
+POST {{baseUrl}}/promotions/{{promotionId}}/redeem
+Content-Type: application/json
+
+{
+  "customerName": "Олександр Коваль"
+}
+
+### 3. POST /promotions/{id}/activate — активація промокоду (200 OK)
+POST {{baseUrl}}/promotions/{{promotionId}}/activate
+
+### 4. POST /promotions/{id}/redeem — перше успішне використання (201 Created)
+POST {{baseUrl}}/promotions/{{promotionId}}/redeem
+Content-Type: application/json
+
+{
+  "customerName": "Олександр Коваль"
+}
+
+### 5. POST /promotions/{id}/redeem — друге використання, ліміт вичерпується -> Exhausted (201 Created)
+POST {{baseUrl}}/promotions/{{promotionId}}/redeem
+Content-Type: application/json
+
+{
+  "customerName": "Марія Бондар"
+}
+
+### 6. POST /promotions/{id}/redeem — третє використання після вичерпання ліміту (409 Conflict)
+POST {{baseUrl}}/promotions/{{promotionId}}/redeem
+Content-Type: application/json
+
+{
+  "customerName": "Анна Шевченко"
+}
+
+### 7. GET /promotions — перевірка списку всіх промокодів (включно після рестарту API)
+GET {{baseUrl}}/promotions
+Accept: application/json
+
+### 8. GET /promotions?status=Exhausted — фільтрація за статусом (200 OK)
+GET {{baseUrl}}/promotions?status=Exhausted
+Accept: application/json
+
+### 9. GET /promotions/{id} — отримання промокоду з історією використань
+GET {{baseUrl}}/promotions/{{promotionId}}
+Accept: application/json
